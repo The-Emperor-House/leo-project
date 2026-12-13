@@ -4,6 +4,9 @@ import { DoorOpen } from "lucide-react";
 import { Link } from "@/navigation";
 import { getPublishedRoomCards } from "@/lib/rooms";
 
+// Reads the DB on every request — never prerender at build time (no DATABASE_URL in CI).
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "rooms" });

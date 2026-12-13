@@ -1,6 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { CollectionsClient } from "./CollectionsClient";
 
+// Reads the DB on every request — never prerender at build time (no DATABASE_URL in CI).
+export const dynamic = "force-dynamic";
+
 const PREVIEW_LIMIT = 8;
 
 const SELECT = {
