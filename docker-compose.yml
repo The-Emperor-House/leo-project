@@ -21,7 +21,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    restart: unless-stopped
+    restart: "no"
 
   db:
     image: postgres:16
@@ -39,7 +39,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    restart: unless-stopped
+    restart: "no"
 
   pgadmin:
     image: dpage/pgadmin4:latest
@@ -51,7 +51,7 @@ services:
       PGADMIN_DEFAULT_PASSWORD: leopass
     depends_on:
       - db
-    restart: unless-stopped
+    restart: "no"
 
 volumes:
   postgres_data:
